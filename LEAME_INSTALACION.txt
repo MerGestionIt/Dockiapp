@@ -1,0 +1,43 @@
+====================================================================
+           DockiApp - Guía de Instalación y Uso Universal
+====================================================================
+
+DockiApp es una aplicación web local diseñada para funcionar en cualquier
+computadora con Windows y con cualquier usuario, sin necesidad de definir o
+configurar rutas manualmente.
+
+--------------------------------------------------------------------
+1. REQUISITOS PREVIOS
+--------------------------------------------------------------------
+- Tener Python 3.9 o superior instalado en Windows.
+- Durante la instalación de Python, asegúrate de marcar la casilla:
+  "Add Python.exe to PATH" (Agregar Python al PATH).
+
+--------------------------------------------------------------------
+2. INSTALACIÓN / PRIMERA EJECUCIÓN (CUALQUIER EQUIPO / CUALQUIER USUARIO)
+--------------------------------------------------------------------
+Puedes guardar o mover esta carpeta (Dockiapp) en cualquier ubicación:
+- C:\Dockiapp
+- C:\Users\TuUsuario\Desktop\Dockiapp
+- D:\Proyectos\Dockiapp
+- O en un pendrive USB / carpeta compartida.
+
+PASOS:
+1. Haz doble clic en "run.bat".
+2. La aplicación detectará tu entorno automáticamente. Si es la primera vez
+   o si la carpeta cambió de ubicación/usuario, instalará de forma automática
+   las librerías necesarias.
+3. Se abrirá automáticamente tu navegador web en: http://127.0.0.1:5000
+
+--------------------------------------------------------------------
+3. OPCIONAL: CREAR ACCESO DIRECTO EN EL ESCRITORIO
+--------------------------------------------------------------------
+- Haz doble clic en "crear_acceso_directo.bat".
+- Se creará un acceso directo llamado "DockiApp" en el Escritorio del usuario
+  actual. Al hacerle doble clic, iniciará la aplicación de forma directa.
+
+--------------------------------------------------------------------
+4. ¿CÓMO DETENER O CERRAR LA APLICACIÓN?
+--------------------------------------------------------------------
+- Simplemente cierra la consola / ventana negra de comandos o presiona
+  Ctrl + C dentro de la consola.

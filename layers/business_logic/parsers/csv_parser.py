@@ -1,54 +1,41 @@
 import csv
 
+def read_csv_smart_encoding(file_path):
+    encodings = ['utf-8-sig', 'utf-8', 'cp1252', 'latin1', 'iso-8859-1']
+    delimiters = [';', ',']
+
+    for enc in encodings:
+        for delim in delimiters:
+            try:
+                with open(file_path, "r", encoding=enc) as f:
+                    reader = csv.reader(f, delimiter=delim)
+                    rows = [[cell.strip() for cell in r] for r in reader if any(cell.strip() for cell in r)]
+                    if len(rows) > 0 and len(rows[0]) >= 1:
+                        return rows
+            except (UnicodeDecodeError, Exception):
+                continue
+    return []
+
 class CSVParser:
     def parse(self, file_path):
-        fields = []
-        with open(file_path, "r", encoding="utf-8-sig", errors="ignore") as f:
-            reader = csv.reader(f)
-            row_idx = 1
-            for row in reader:
-                clean_cells = [cell.strip() for cell in row if cell.strip()]
-                if not clean_cells:
+        raw_fields = []
+        rows = read_csv_smart_encoding(file_path)
+
+        if not rows:
+            return raw_fields
+
+        first_row = rows[0]
+        # Si es un CSV estilo lista de países/opciones o campos
+        if len(first_row) >= 1:
+            for idx, r in enumerate(rows):
+                if not any(r):
                     continue
+                label = r[0] if len(r) > 0 else f"Campo {idx+1}"
+                raw_fields.append({
+                    "id": f"field_csv_{idx+1}",
+                    "label": label,
+                    "type": "input",
+                    "placeholder": "XXXX"
+                })
 
-                row_text = " ".join(clean_cells)
-                if any(kw in row_text.lower() for kw in ["declaracion", "jurada", "terminos"]):
-                    fields.append({
-                        "id": f"csv_field_{row_idx}",
-                        "type": "terms_box",
-                        "text": row_text
-                    })
-                elif len(clean_cells) >= 2:
-                    label = clean_cells[0]
-                    val = clean_cells[1]
-                    if not label.endswith(":"):
-                        label += ":"
-                    fields.append({
-                        "id": f"csv_field_{row_idx}",
-                        "type": "input",
-                        "label": label,
-                        "placeholder": val if val else "XXXX",
-                        "value": ""
-                    })
-                else:
-                    label = clean_cells[0]
-                    if not label.endswith(":"):
-                        label += ":"
-                    fields.append({
-                        "id": f"csv_field_{row_idx}",
-                        "type": "input",
-                        "label": label,
-                        "placeholder": "XXXX",
-                        "value": ""
-                    })
-                row_idx += 1
-
-        if not fields:
-            fields.append({
-                "id": "csv_default_1",
-                "type": "input",
-                "label": "Campo CSV 1:",
-                "placeholder": "XXXX",
-                "value": ""
-            })
-        return fields
+        return raw_fields

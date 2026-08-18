@@ -8,6 +8,19 @@
 <form method="POST" action="{{ url_for('form.render_step', form_id=form.id, step_num=step_num) }}" id="stepForm" style="display: flex; flex-direction: column; height: 100%; justify-content: space-between;">
 
     <div class="content-section">
+
+        <!-- Banner de Alertas de Agentes / Reglas Activas -->
+        {% if active_alerts %}
+            {% for alert in active_alerts %}
+            <div class="agent-alert-box">
+                <span style="font-size: 18px;">🤖</span>
+                <div class="agent-alert-text">
+                    <strong>{{ alert.rule_name }}:</strong> {{ alert.message }}
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
         {% for field in step.fields %}
             {% if field.type == 'input' %}
                 <div class="field-group">
@@ -17,6 +30,17 @@
                            class="input-pill"
                            placeholder="{{ field.placeholder or 'XXXX' }}"
                            value="{{ responses.get(field.id, field.value) }}">
+                </div>
+
+            {% elif field.type == 'select' %}
+                <div class="field-group">
+                    <label class="field-label">{{ field.label }}</label>
+                    <select name="{{ field.id }}" class="input-pill" style="text-align-last: center; font-size: 15px; cursor: pointer;">
+                        <option value="">-- Seleccionar Opción --</option>
+                        {% for opt in field.options %}
+                            <option value="{{ opt }}" {% if responses.get(field.id) == opt %}selected{% endif %}>{{ opt }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
 
             {% elif field.type == 'address_verify' %}
@@ -71,7 +95,7 @@
         </div>
     </div>
 
-    <!-- Botones de Acción y Paginado (Agrandados) -->
+    <!-- Botones de Acción y Paginado -->
     <div>
         <div class="action-buttons-row">
             <button type="submit" name="action" value="next" class="btn-primary" style="padding: 10px 38px;">

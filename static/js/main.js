@@ -1,4 +1,22 @@
 document.addEventListener("DOMContentLoaded", function() {
+    // Manejo del menú desplegable con el ícono de engranaje de configuración (⚙️)
+    const gearBtn = document.getElementById("settingsGearBtn");
+    const dropdownMenu = document.getElementById("settingsDropdownMenu");
+
+    if (gearBtn && dropdownMenu) {
+        gearBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle("show");
+        });
+
+        // Cerrar menú al hacer clic en cualquier parte de la pantalla
+        document.addEventListener("click", function(e) {
+            if (!dropdownMenu.contains(e.target) && e.target !== gearBtn) {
+                dropdownMenu.classList.remove("show");
+            }
+        });
+    }
+
     // Manejo de botones de verificación Verde Check / Rojo X
     const checkVerifyContainers = document.querySelectorAll(".check-verify-container");
     checkVerifyContainers.forEach(container => {

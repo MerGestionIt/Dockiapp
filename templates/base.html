@@ -15,12 +15,27 @@
                 {% block header_title %}DockiApp{% endblock %}
             </a>
 
-            <button class="company-logo-btn" id="companyLogoBtn" title="Haga clic para cambiar logo de empresa">
-                <img src="{{ config.company_logo_url if config and config.company_logo_url else '' }}" class="company-logo-img" id="companyLogoImg" alt="Logo" style="{% if not (config and config.company_logo_url) %}display: none;{% endif %}">
-                <span>Nombre / Ícono<br><em>Empresa</em></span>
-            </button>
-            <input type="file" id="companyLogoInput" accept="image/*" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="company-logo-btn" id="companyLogoBtn" title="Haga clic para cambiar logo de empresa">
+                    {% if config and config.company_logo_url %}
+                        <img src="{{ config.company_logo_url }}" class="company-logo-img" id="companyLogoImg" alt="Logo">
+                    {% endif %}
+                    <span>Nombre / Ícono<br><em>Empresa</em></span>
+                </button>
+                <input type="file" id="companyLogoInput" accept="image/*" style="display: none;">
+
+                <!-- Ícono de Engranaje de Configuración (⚙️) -->
+                <button class="settings-gear-btn" id="settingsGearBtn" title="Menú de configuración y navegación">⚙️</button>
+            </div>
         </header>
+
+        <!-- Menú Desplegable Flotante de Configuración (⚙️) -->
+        <div class="settings-dropdown" id="settingsDropdownMenu">
+            <a href="{{ url_for('main.index') }}" class="dropdown-item">📄 Formularios</a>
+            <a href="{{ url_for('skills.list_skills') }}" class="dropdown-item">💡 Skills</a>
+            <a href="{{ url_for('rules.list_rules') }}" class="dropdown-item">📐 Rules</a>
+            <a href="{{ url_for('agents.list_agents') }}" class="dropdown-item">🤖 Agents</a>
+        </div>
 
         <!-- Cuerpo del Formulario -->
         <main class="device-body">

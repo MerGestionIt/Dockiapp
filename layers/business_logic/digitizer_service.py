@@ -14,7 +14,7 @@ class DigitizerService:
         self.docx_parser = DocxParser()
         self.pdf_parser = PDFParser()
 
-    def digitize_file(self, file_path, form_name, form_version):
+    def parse_file_fields(self, file_path):
         ext = os.path.splitext(file_path)[1].lower()
 
         if ext in [".xlsx", ".xls"]:
@@ -28,15 +28,16 @@ class DigitizerService:
         else:
             raise ValueError(f"Formato de archivo no soportado: {ext}")
 
-        # Agrupar campos para aprovechar el espacio (hasta 4 campos normales o bloques de términos por paso)
+        return raw_fields
+
+    def save_final_digitized_form(self, form_name, form_version, raw_fields):
         steps = []
         step_number = 1
         current_step_fields = []
         current_weight = 0
 
         for field in raw_fields:
-            # Calcular peso visual del campo
-            weight = 2 if field["type"] in ["terms_box", "address_verify"] else 1
+            weight = 2 if field.get("type") in ["terms_box", "address_verify"] else 1
             
             if current_weight + weight > 4 and current_step_fields:
                 steps.append({

@@ -1,4 +1,4 @@
-/* Estilos para DockiApp - Con botones agrandados, paginación ampliada y versionado legible */
+/* Estilos para DockiApp - Paso 3: Mejoras 1 y 2 */
 
 @font-face {
     font-family: 'Aptos';
@@ -79,6 +79,65 @@ body {
     background: #ffffff;
 }
 
+/* Botón de Engranaje de Configuración (⚙️) */
+.settings-gear-btn {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.settings-gear-btn:hover {
+    transform: rotate(45deg);
+}
+
+/* Menú Desplegable de Configuración (⚙️) */
+.settings-dropdown {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 16px;
+    width: 170px;
+    background-color: #FFFFFF;
+    border: 2px solid #002D5A;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 45, 90, 0.3);
+    z-index: 2000;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.settings-dropdown.show {
+    display: flex;
+}
+
+.dropdown-item {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #002D5A;
+    text-decoration: none;
+    border-bottom: 1px solid #CAEEFB;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #CAEEFB;
+}
+
 /* Cuerpo blanco del formulario */
 .device-body {
     flex: 1;
@@ -96,7 +155,7 @@ body {
 .content-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 .section-title {
@@ -156,7 +215,66 @@ body {
     text-decoration: underline;
 }
 
-/* Botón Eliminar Formulario [X] */
+/* Tarjetas de Módulos (Skills, Rules, Agents): Con margen derecho de seguridad */
+.item-card {
+    background-color: #f7fcfe;
+    border: 1px solid #CAEEFB;
+    border-radius: 16px;
+    padding: 12px 75px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.item-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #002D5A;
+    word-break: break-word;
+}
+
+.item-card-code {
+    font-size: 11px;
+    background-color: #CAEEFB;
+    color: #002D5A;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    align-self: flex-start;
+}
+
+.item-card-desc {
+    font-size: 13px;
+    color: #595959;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.item-thumbnail {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #D9D9D9;
+}
+
+.avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #002D5A;
+}
+
+/* Botón Eliminar Formulario [X] Fijo arriba a la derecha */
 .btn-delete-form {
     background-color: #E53935;
     color: #FFFFFF;
@@ -178,7 +296,7 @@ body {
     background-color: #c62828;
 }
 
-/* MEJORA: Botones de Acción y Respuesta Agrandados (Sí, Volver, Digitalizar, etc.) */
+/* Botones de Acción y Respuesta Agrandados */
 .btn-primary {
     background-color: #CAEEFB;
     color: #002D5A;
@@ -231,7 +349,6 @@ body {
     margin-bottom: 14px;
 }
 
-/* Nombre del campo: Aptos 15px Negrita Cursiva #002D5A */
 .field-label {
     font-size: 15px;
     font-weight: bold;
@@ -239,7 +356,6 @@ body {
     color: #002D5A;
 }
 
-/* Datos completados en el campo: Aptos 15px #595959, fondo #CAEEFB */
 .input-pill {
     background-color: #CAEEFB;
     border: none;
@@ -313,7 +429,7 @@ body {
     box-shadow: 0 0 0 3px #002D5A;
 }
 
-/* MEJORA: Footer Paginación y Versionado Agrandados */
+/* MEJORA PASO 3: Footer Paginación con Número Actual Agrandado (24px) */
 .device-footer {
     display: flex;
     justify-content: space-between;
@@ -322,22 +438,20 @@ body {
     margin-top: auto;
 }
 
-/* Botones de Navegación de Páginas Agrandados (<< 1 - 1 - 9 >>) */
 .pagination-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 16px;
-    font-weight: bold;
+    gap: 10px;
+    font-size: 15px;
     color: #002D5A;
 }
 
 .pagination-controls a {
     color: #002D5A;
     text-decoration: none;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
-    padding: 0 4px;
+    padding: 0 2px;
     transition: transform 0.1s;
 }
 
@@ -345,11 +459,16 @@ body {
     transform: scale(1.2);
 }
 
-.pagination-controls span {
-    font-size: 16px;
+/* Número de la página actual destacado y más grande (ej: 24px bold) */
+.pagination-controls strong, .page-current {
+    font-size: 24px;
+    font-weight: 900;
+    color: #002D5A;
+    line-height: 1;
+    vertical-align: middle;
+    margin: 0 2px;
 }
 
-/* MEJORA: Información del Versionado Agrandada (08.0005) */
 .version-label {
     font-size: 14px;
     font-weight: 500;
@@ -361,6 +480,23 @@ body {
     justify-content: center;
     gap: 20px;
     margin-top: 18px;
+}
+
+/* Elementos de la pantalla de revisión de campos al digitalizar */
+.field-review-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #f7fcfe;
+    border: 1px solid #CAEEFB;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.field-review-info {
+    flex: 1;
 }
 
 /* Modal de Confirmación */

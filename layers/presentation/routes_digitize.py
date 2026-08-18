@@ -1,5 +1,5 @@
 import os
-from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, session, current_app
 from werkzeug.utils import secure_filename
 from layers.business_logic.digitizer_service import DigitizerService
 from layers.data_storage.config_repository import ConfigRepository
@@ -38,9 +38,50 @@ def digitize_form():
             form_version = "01.0001"
 
         try:
-            saved_form = digitizer_service.digitize_file(file_path, form_name, form_version)
-            return redirect(url_for("main.index"))
+            raw_fields = digitizer_service.parse_file_fields(file_path)
+            session["digitize_draft"] = {
+                "form_name": form_name,
+                "form_version": form_version,
+                "fields": raw_fields
+            }
+            return redirect(url_for("digitize.digitize_review"))
         except Exception as e:
             return render_template("digitize.html", config=config, error=f"Error al digitalizar el archivo: {str(e)}")
 
     return render_template("digitize.html", config=config, error=None)
+
+@digitize_bp.route("/digitize/review", methods=["GET", "POST"])
+def digitize_review():
+    config = config_repo.get_config()
+    draft = session.get("digitize_draft")
+
+    if not draft:
+        return redirect(url_for("main.index"))
+
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        if action == "confirm":
+            # Guardar el nuevo formulario digitalizado definitivamente con los campos aceptados
+            saved_form = digitizer_service.save_final_digitized_form(
+                draft.get("form_name", "Nuevo Formulario"),
+                draft.get("form_version", "01.0001"),
+                draft.get("fields", [])
+            )
+            session.pop("digitize_draft", None)
+            return redirect(url_for("main.index"))
+
+        elif action == "cancel":
+            session.pop("digitize_draft", None)
+            return redirect(url_for("main.index"))
+
+    return render_template("digitize_review.html", draft=draft, config=config)
+
+@digitize_bp.route("/digitize/reject-field/<field_id>")
+def reject_field(field_id):
+    draft = session.get("digitize_draft")
+    if draft:
+        draft["fields"] = [f for f in draft.get("fields", []) if f.get("id") != field_id]
+        session["digitize_draft"] = draft
+        session.modified = True
+    return redirect(url_for("digitize.digitize_review"))

@@ -1,11 +1,25 @@
-﻿.venv/
+# Entorno virtual de Python (específico para cada máquina y usuario)
+.venv/
+venv/
+ENV/
+env/
+
+# Archivos de caché de Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
-env/
-venv/
-ENV/
+.pytest_cache/
+
+# Datos temporales o subidas de prueba
 storage/uploads/*
 !storage/uploads/.gitkeep
+storage/assets/*
+!storage/assets/config.json
+!storage/assets/.gitkeep
+
+# Archivos de sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
