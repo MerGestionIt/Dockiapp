@@ -1,0 +1,137 @@
+{
+  "id": "form_20260813_171657",
+  "code": "FOR0001",
+  "name": "FOR0001 Solicitud Tarjeta",
+  "short_name": "Solicitud Tarjeta",
+  "version": "FOR0001 (13/08/2026)",
+  "created_at": "2026-08-13",
+  "steps": [
+    {
+      "step_number": 1,
+      "title": "Sección 1",
+      "fields": [
+        {
+          "id": "docx_field_1",
+          "type": "input",
+          "label": "Nombre Completo:",
+          "placeholder": "…………….",
+          "value": ""
+        },
+        {
+          "id": "docx_field_2",
+          "type": "input",
+          "label": "DNI:",
+          "placeholder": "……………………",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "title": "Sección 2",
+      "fields": [
+        {
+          "id": "docx_field_3",
+          "type": "input",
+          "label": "Fecha de Nacimiento …../…../……:",
+          "placeholder": "XXXX",
+          "value": ""
+        },
+        {
+          "id": "docx_field_4",
+          "type": "address_verify",
+          "label": "Domicilio:",
+          "address": "…………….",
+          "prompt": "¿Es correcto?",
+          "sub_label": "Nueva Dirección...",
+          "is_correct": null,
+          "new_address": ""
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "title": "Sección 3",
+      "fields": [
+        {
+          "id": "docx_field_5",
+          "type": "input",
+          "label": "Lugar de Nacimiento:",
+          "placeholder": "……………",
+          "value": ""
+        },
+        {
+          "id": "docx_field_6",
+          "type": "terms_header",
+          "text": "Declaración Jurada sobre la condición FATCA:"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "title": "Sección 4",
+      "fields": [
+        {
+          "id": "docx_field_7",
+          "type": "terms_box",
+          "text": "En relación con las disposiciones de la ley de Foreign Account Tax Compliance Act (“FATCA”) manifiesto, con carácter de declaración jurada, que: ………………………. (indicar sí o no) me encuentro encuadrado bajo la figura de U.S. Person."
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "title": "Sección 5",
+      "fields": [
+        {
+          "id": "docx_field_8",
+          "type": "terms_box",
+          "text": "Al respecto, autorizo a Banco Patagonia S.A. a brindar toda información concerniente a mi persona en el caso que así lo requieran las autoridades, locales o extranjeras, bajo la normativa vigente. A tal efecto, será considerada como normativa vigente, a título de ejemplo y sin ser esta mención taxativa, toda Comunicación emanada por el Banco Central de la República Argentina, Resoluciones de la Comisión Nacional de Valores y Decretos y Leyes (incluyendo la Ley FATCA)."
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "title": "Sección 6",
+      "fields": [
+        {
+          "id": "docx_field_9",
+          "type": "terms_box",
+          "text": "En el caso de marcar la opción “SI”, el cliente deberá firmar el formulario 09.0036 “Declaración Jurada U.S. Person – Persona Física”, marcando la opción “me encuentro encuadrado bajo la figura de U.S. Person”."
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "title": "Sección 7",
+      "fields": [
+        {
+          "id": "docx_field_10",
+          "type": "input",
+          "label": "Firma:",
+          "placeholder": "XXXX",
+          "value": ""
+        },
+        {
+          "id": "docx_field_11",
+          "type": "input",
+          "label": "Aclaración:",
+          "placeholder": "XXXX",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "title": "Sección 8",
+      "fields": [
+        {
+          "id": "docx_field_12",
+          "type": "input",
+          "label": "06.0005 (02/08/2026):",
+          "placeholder": "XXXX",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
