@@ -1,0 +1,40 @@
+{
+  "id": "nuevo_prod_02_0001",
+  "code": "02.0001",
+  "name": "02.0001 NUEVO PRODUCTO",
+  "short_name": "NUEVO PRODUCTO",
+  "version": "02.0001 (10/01/2026)",
+  "created_at": "2026-08-13",
+  "steps": [
+    {
+      "step_number": 1,
+      "title": "Solicitud de Nuevo Producto",
+      "fields": [
+        {
+          "id": "nombre_solicitante",
+          "type": "input",
+          "label": "Nombre Completo del Solicitante:",
+          "placeholder": "Ingrese Nombre y Apellido",
+          "value": ""
+        },
+        {
+          "id": "cuit_cuil",
+          "type": "input",
+          "label": "CUIT / CUIL:",
+          "placeholder": "20-XXXXXXXX-X",
+          "value": ""
+        },
+        {
+          "id": "domicilio_comercial",
+          "type": "address_verify",
+          "label": "Domicilio Comercial:",
+          "address": "Av. Corrientes 1234\nCABA\nArgentina",
+          "prompt": "¿Es correcto?",
+          "sub_label": "Nuevo Domicilio...",
+          "is_correct": null,
+          "new_address": ""
+        }
+      ]
+    }
+  ]
+}

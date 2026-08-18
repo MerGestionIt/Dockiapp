@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}DockiApp - Digitalizar nuevo formulario{% endblock %}
+
+{% block header_title %}DockiApp{% endblock %}
+
+{% block content %}
+<form method="POST" action="{{ url_for('digitize.digitize_form') }}" enctype="multipart/form-data" style="display: flex; flex-direction: column; height: 100%; justify-content: space-between;">
+    <div class="content-section" style="align-items: center; text-align: center;">
+
+        {% if error %}
+        <div style="color: #E53935; font-size: 10px; margin-bottom: 8px;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Botón para seleccionar archivo -->
+        <button type="button" class="btn-primary" id="selectFileBtn" style="width: 80%; margin-top: 10px;">
+            Seleccionar archivo
+        </button>
+        <input type="file" name="form_file" id="formFileInput" accept=".xlsx,.xls,.csv,.docx,.doc,.pdf" style="display: none;" required>
+
+        <div id="fileNameDisplay" style="font-size: 9px; color: #595959; margin-top: -4px;">
+            Ningún archivo seleccionado
+        </div>
+
+        <!-- Nombre del nuevo formulario -->
+        <div class="field-group" style="width: 100%; margin-top: 10px;">
+            <label class="field-label">Nombre del <em>Nuevo Formulario:</em></label>
+            <input type="text" name="form_name" class="input-pill" placeholder="XXXX" required>
+        </div>
+
+        <!-- Versión del nuevo formulario -->
+        <div class="field-group" style="width: 100%;">
+            <label class="field-label">Versión del <em>Nuevo Formulario:</em></label>
+            <input type="text" name="form_version" class="input-pill" placeholder="XXXX" required>
+        </div>
+
+        <div style="font-size: 11px; font-weight: bold; font-style: italic; color: #002D5A; margin-top: 10px;">
+            ¿Digitalizar?
+        </div>
+    </div>
+
+    <!-- Botones de Acción: Sí / Volver -->
+    <div class="action-buttons-row">
+        <button type="submit" class="btn-primary" style="padding: 8px 30px;">
+            Sí
+        </button>
+        <a href="{{ url_for('main.index') }}" class="btn-secondary" style="padding: 8px 30px;">
+            Volver
+        </a>
+    </div>
+</form>
+{% endblock %}

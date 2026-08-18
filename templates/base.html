@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DockiApp{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="device-shell">
+        <!-- Cabecera del dispositivo -->
+        <header class="device-header">
+            <a href="{{ url_for('main.index') }}" class="app-name">
+                {% block header_title %}DockiApp{% endblock %}
+            </a>
+
+            <button class="company-logo-btn" id="companyLogoBtn" title="Haga clic para cambiar logo de empresa">
+                <img src="{{ config.company_logo_url if config and config.company_logo_url else '' }}" class="company-logo-img" id="companyLogoImg" alt="Logo" style="{% if not (config and config.company_logo_url) %}display: none;{% endif %}">
+                <span>Nombre / Ícono<br><em>Empresa</em></span>
+            </button>
+            <input type="file" id="companyLogoInput" accept="image/*" style="display: none;">
+        </header>
+
+        <!-- Cuerpo del Formulario -->
+        <main class="device-body">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/company_logo.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
